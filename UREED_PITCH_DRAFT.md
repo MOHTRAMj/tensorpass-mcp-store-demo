@@ -19,12 +19,13 @@ Hello,
 I built a complete, working demo for this exact requirement: a React 19 frontend integrated with TensorPass AI Connect (`@tensorpass/aiconnect` + `@tensorpass/aiconnect-react`) and a custom Node.js Streamable HTTP MCP server.
 
 **Live demo:** https://client-kappa-flax-96.vercel.app
+**TensorPass site key:** `tpk_uk6t56lJiSptKMkGItp4P4YV`
 **Source code (GitHub):** <PENDING_GITHUB_REPO_URL>
 **Backend MCP endpoint (Render):** <PENDING_RENDER_URL>/api/mcp
 
 ### 1) Project built with TensorPass SDK & MCP Server
 - **Live Website:** https://client-kappa-flax-96.vercel.app
-- **Source Code (GitHub):** <PENDING_GITHUB_REPO_URL>
+- **Source Code (GitHub):** https://github.com/<YOUR_GITHUB_USERNAME>/tensorpass-mcp-store-demo
 - **MCP Tools Built:**
   - `search_products` (read-only, `readOnlyHint: true`) — searches a demo tech catalog by keyword/category.
   - `check_availability` (read-only, `readOnlyHint: true`) — checks stock for a product ID.
