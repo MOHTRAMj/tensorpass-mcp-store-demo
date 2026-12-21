@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -459,11 +460,18 @@ app.all('/api/mcp', (_req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// Start
+// Export app (for Vercel serverless) and start when run directly
 // ---------------------------------------------------------------------------
 
-app.listen(PORT, () => {
-  console.log(`TensorPass demo MCP server listening on http://localhost:${PORT}`);
-  console.log(`MCP endpoint: http://localhost:${PORT}/api/mcp`);
-  console.log(`Health check: http://localhost:${PORT}/health`);
-});
+export default app;
+
+const isDirectRun =
+  Boolean(process.argv[1]) && import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isDirectRun) {
+  app.listen(PORT, () => {
+    console.log(`TensorPass demo MCP server listening on http://localhost:${PORT}`);
+    console.log(`MCP endpoint: http://localhost:${PORT}/api/mcp`);
+    console.log(`Health check: http://localhost:${PORT}/health`);
+  });
+}
