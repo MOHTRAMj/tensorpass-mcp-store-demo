@@ -1,6 +1,6 @@
 # Ureed Pitch Draft — Job 108360
 
-> Status: DRAFT prepared automatically. Replace the pending placeholders (GitHub repo URL, Render URL, TensorPass site key) with the final live values before submitting if they are still pending.
+> Status: READY to submit — live Vercel frontend, live Vercel MCP backend, GitHub source URL, and TensorPass site key are filled in below.
 
 ## Budget / Payment (Fixed Price)
 
@@ -21,7 +21,7 @@ I built a complete, working demo for this exact requirement: a React 19 frontend
 **Live demo:** https://client-kappa-flax-96.vercel.app
 **TensorPass site key:** `tpk_uk6t56lJiSptKMkGItp4P4YV`
 **Source code (GitHub):** https://github.com/MOHTRAMj/tensorpass-mcp-store-demo
-**Backend MCP endpoint (Render):** <PENDING_RENDER_URL>/api/mcp
+**Backend MCP endpoint (live):** https://server-nine-snowy-69.vercel.app/api/mcp
 
 ### 1) Project built with TensorPass SDK & MCP Server
 - **Live Website:** https://client-kappa-flax-96.vercel.app

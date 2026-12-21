@@ -25,11 +25,21 @@ The assistant can search a demo tech catalog, check stock, look up orders, and (
 │   └── package.json
 ├── server/                 # Node.js + Express Streamable HTTP MCP server
 │   ├── index.js            # MCP endpoint, tools, CORS, health check
+│   ├── api/                # Vercel Serverless entry points (mcp.js, health.js)
 │   ├── .env.example
 │   └── package.json
+├── render.yaml             # Optional Render Blueprint for the backend
 ├── .gitignore
 └── README.md
 ```
+
+## Live demo
+
+- **Frontend (Vercel):** https://client-kappa-flax-96.vercel.app
+- **MCP endpoint (Vercel Serverless):** https://server-nine-snowy-69.vercel.app/api/mcp
+- **Health check:** https://server-nine-snowy-69.vercel.app/health
+- **Source code:** https://github.com/MOHTRAMj/tensorpass-mcp-store-demo
+- **TensorPass site key:** `tpk_uk6t56lJiSptKMkGItp4P4YV` (verification file served at `/.well-known/tensorpass-site.txt`)
 
 ## Prerequisites
 
@@ -167,19 +177,28 @@ curl http://localhost:3001/health
 
 ## Deploy
 
-### Server on Render (Web Service)
+The live demo uses Vercel for **both** the frontend and the backend (Serverless Functions). Render is also supported through `render.yaml` or a manual Web Service.
+
+### Server on Vercel (Serverless Functions)
+
+1. From `server/`, deploy with `npx vercel --prod` (the entry points live in `server/api/`: `mcp.js` → `/api/mcp`, `health.js` → `/health`).
+2. Verify:
+   - `https://<your-server-deployment>/health` returns `{"status":"ok"}`
+   - `POST https://<your-server-deployment>/api/mcp` accepts MCP Streamable HTTP requests
+
+> Note: Vercel Serverless Functions are stateless between cold starts, so the demo order data resets when a new instance spins up. That is fine for a demo; for persistent data, connect a database.
+
+### Server on Render (optional Web Service or Blueprint)
 
 1. Push this repository to GitHub.
-2. In Render, create a new **Web Service** from the repo.
-3. Set **Root Directory** to `server`.
-4. Set **Build Command** to `npm install`.
-5. Set **Start Command** to `npm start`.
-6. (Optional) Add env var `PORT` only if you need a specific value; Render provides `PORT` automatically.
-7. Deploy. After deploy, verify:
-   - `https://<your-render-service>.onrender.com/health` returns `{"status":"ok"}`
-   - MCP endpoint is `https://<your-render-service>.onrender.com/api/mcp`
+2. Either apply the root `render.yaml` Blueprint (service `tensorpass-mcp-server`, root directory `server`, health check `/health`), or create a new **Web Service** manually:
+   - **Root Directory:** `server`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+3. Add env var `PORT` only if needed; Render provides `PORT` automatically.
+4. Deploy and verify `https://<your-render-service>.onrender.com/health` and `/api/mcp`.
 
-> Note: Render free instances may sleep when idle; the first request can take a short wake-up delay.
+> Note: Render requires payment information on file even for free instances. Render free instances also sleep when idle, so the first request can take a short wake-up delay.
 
 ### Client on Vercel
 
@@ -189,11 +208,11 @@ curl http://localhost:3001/health
 4. Build command: `npm run build` (default).
 5. Output directory: `dist` (default).
 6. Add environment variables:
-   - `VITE_MCP_URL` = `https://<your-render-service>.onrender.com/api/mcp`
-   - `VITE_TENSORPASS_SITE_KEY` = your TensorPass site key (if required for your setup)
+   - `VITE_MCP_URL` = `https://<your-server-deployment>/api/mcp`
+   - `VITE_TENSORPASS_SITE_KEY` = your TensorPass site key
 7. Deploy.
 
-After deployment, open the Vercel URL and confirm the chat widget can call the Render MCP endpoint.
+After deployment, open the Vercel URL and confirm the chat widget can call the live MCP endpoint. If you add a TensorPass site key, also publish the verification file at `client/public/.well-known/tensorpass-site.txt` containing `tensorpass-key=<your site key>`.
 
 ## Local troubleshooting
 
